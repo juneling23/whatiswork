@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rage Mode 🖤💅</title>
+  <style>
+    :root{
+      --bg1:#0b0710;
+      --bg2:#12081a;
+      --ink:#fff;
+      --muted:rgba(255,255,255,.78);
+      --line:rgba(255,255,255,.14);
+      --hot:#ff4aa2;
+      --hot2:#ff7ad1;
+      --acid:#7cffb6;
+      --card:rgba(255,255,255,.08);
+      --shadow: 0 20px 70px rgba(0,0,0,.55);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box;}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      overflow:hidden;
+      background:
+        radial-gradient(900px 600px at 12% 20%, rgba(255,74,162,.28), transparent 60%),
+        radial-gradient(900px 600px at 88% 15%, rgba(124,255,182,.18), transparent 60%),
+        radial-gradient(700px 500px at 70% 90%, rgba(255,122,209,.18), transparent 55%),
+        linear-gradient(140deg, var(--bg1), var(--bg2));
+    }
+
+    /* floating sparkles/hearts */
+    .floaties{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      filter: drop-shadow(0 12px 12px rgba(0,0,0,.35));
+    }
+    .floater{
+      position:absolute;
+      opacity:.7;
+      animation: drift linear infinite;
+      will-change: transform, opacity;
+      transform: translateY(0);
+    }
+    @keyframes drift{
+      from{ transform: translateY(110vh) translateX(0) rotate(0deg); opacity:0; }
+      12%{ opacity:.75; }
+      to{ transform: translateY(-20vh) translateX(70px) rotate(22deg); opacity:0; }
+    }
+
+    .wrap{
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:18px;
+    }
+
+    .card{
+      width:min(980px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px 18px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.22);
+      font-weight:900;
+      letter-spacing:.2px;
+      color: rgba(255,255,255,.92);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:4px;
+      background: linear-gradient(135deg, var(--hot), var(--hot2));
+      box-shadow: 0 0 0 6px rgba(255,74,162,.12);
+      transform: rotate(16deg);
+    }
+
+    h1{
+      margin: 10px 0 8px;
+      font-size: clamp(22px, 4.5vw, 44px);
+      letter-spacing:-0.7px;
+      line-height:1.05;
+      text-transform: uppercase;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(13px, 2vw, 16px);
+      line-height:1.35;
+    }
+
+    .grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+      body{ overflow:auto; }
+    }
+
+    .panel{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+      min-height: 270px;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-60px;
+      background:
+        radial-gradient(260px 160px at 20% 18%, rgba(255,74,162,.20), transparent 70%),
+        radial-gradient(240px 160px at 80% 20%, rgba(124,255,182,.14), transparent 70%),
+        radial-gradient(260px 160px at 50% 90%, rgba(255,122,209,.12), transparent 70%);
+      z-index:0;
+    }
+
+    .content{
+      position:relative; z-index:1;
+      height:100%;
+      display:grid;
+      gap:12px;
+      align-content:start;
+    }
+
+    .bubble{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .bubble small{
+      display:block;
+      font-weight:800;
+      opacity:.75;
+      letter-spacing:0;
+    }
+
+    .row{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:flex-end;
+      padding-top: 6px;
+    }
+
+    /* Cute dog (CSS) */
+    .dog{ width:160px; height:130px; position:relative; }
+    .dog .head{
+      position:absolute; left:34px; top:22px;
+      width:92px; height:74px;
+      background:#ffd6a6;
+      border-radius: 42px;
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,.08);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .dog .ear{
+      position:absolute; top:22px;
+      width:26px; height:38px;
+      background:#f2b77b;
+      border-radius: 14px 14px 18px 18px;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,.07);
+    }
+    .dog .ear.e1{ left:26px; transform: rotate(10deg); }
+    .dog .ear.e2{ left:114px; transform: rotate(-10deg); }
+    .dog .eye{
+      position:absolute; top:48px;
+      width:10px; height:10px;
+      background:#1c1220;
+      border-radius:50%;
+    }
+    .dog .eye.e1{ left:62px; }
+    .dog .eye.e2{ left:90px; }
+    .dog .snout{
+      position:absolute; left:62px; top:60px;
+      width:40px; height:28px;
+      background:#ffe6c9;
+      border-radius: 18px;
+      box-shadow: inset 0 -5px 0 rgba(0,0,0,.06);
+      border: 1px solid rgba(0,0,0,.04);
+    }
+    .dog .nose{
+      position:absolute; left:80px; top:64px;
+      width:12px; height:10px;
+      background:#1c1220;
+      border-radius: 6px;
+      opacity:.9;
+    }
+    .dog .blush{
+      position:absolute; top:62px;
+      width:16px; height:10px;
+      background: rgba(255,74,162,.35);
+      border-radius: 999px;
+      filter: blur(.2px);
+    }
+    .dog .blush.b1{ left:48px; }
+    .dog .blush.b2{ left:108px; }
+
+    /* Cute cat (CSS) */
+    .cat{ width:150px; height:130px; position:relative; }
+    .cat .head{
+      position:absolute; left:28px; top:26px;
+      width:92px; height:72px;
+      background:#f6c9ff;
+      border-radius: 44px;
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,.08);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .cat .ear{
+      position:absolute; top:16px;
+      width:26px; height:26px;
+      background:#f6c9ff;
+      transform: rotate(45deg);
+      border-radius: 6px;
+      box-shadow: inset -5px -5px 0 rgba(0,0,0,.07);
+      border: 1px solid rgba(0,0,0,.05);
+    }
+    .cat .ear.e1{ left:38px; }
+    .cat .ear.e2{ left:92px; }
+    .cat .eye{
+      position:absolute; top:52px;
+      width:10px; height:10px;
+      background:#1c1220;
+      border-radius:50%;
+    }
+    .cat .eye.e1{ left:56px; }
+    .cat .eye.e2{ left:84px; }
+    .cat .nose{
+      position:absolute; left:71px; top:66px;
+      width:10px; height:8px;
+      background:#ff4aa2;
+      border-radius: 3px 3px 7px 7px;
+      opacity:.95;
+    }
+    .cat .mouth{
+      position:absolute; left:60px; top:72px;
+      width:32px; height:18px;
+      border-bottom: 3px solid rgba(255,255,255,.60);
+      border-radius: 0 0 20px 20px;
+      opacity:.7;
+    }
+    .cat .whisk{
+      position:absolute; top:70px;
+      width:26px; height:2px;
+      background: rgba(255,255,255,.55);
+      border-radius: 999px;
+      opacity:.7;
+    }
+    .cat .whisk.w1{ left:28px; transform: rotate(8deg); }
+    .cat .whisk.w2{ left:28px; top:78px; transform: rotate(-6deg); }
+    .cat .whisk.w3{ left:96px; transform: rotate(-8deg); }
+    .cat .whisk.w4{ left:96px; top:78px; transform: rotate(6deg); }
+
+    /* Buttons */
+    .btnRow{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .btnRow > *{ flex:1; min-width: 160px; }
+
+    button{
+      border:0;
+      border-radius: 16px;
+      padding: 14px 14px;
+      font-weight:950;
+      letter-spacing:.2px;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .yesLeft{
+      background: linear-gradient(180deg, var(--hot), var(--hot2));
+      color:#0b0710;
+      box-shadow: 0 18px 44px rgba(255,74,162,.22);
+    }
+    .yesRight{
+      background: linear-gradient(180deg, rgba(124,255,182,.95), rgba(255,255,255,.75));
+      color:#0b0710;
+      box-shadow: 0 18px 44px rgba(124,255,182,.15);
+    }
+    button:hover{ transform: translateY(-2px); }
+    button:active{ transform: translateY(0); filter: brightness(.98); }
+
+    .noZone{
+      position:relative;
+      height: 150px;
+      border-radius: 18px;
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .no{
+      position:absolute;
+      left: 60%;
+      top: 56%;
+      transform: translate(-50%,-50%);
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.86);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 14px 30px rgba(0,0,0,.35);
+      cursor:not-allowed;
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-weight:950;
+    }
+
+    .hint{
+      margin:0;
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+      line-height:1.35;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 10px;
+      color: rgba(255,255,255,.60);
+      font-size: 12px;
+    }
+    a.reset{
+      color: rgba(255,255,255,.80);
+      text-decoration:none;
+      font-weight:900;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:999;
+    }
+    .overlay.show{ display:flex; }
+    .modal{
+      width:min(620px, 94vw);
+      border-radius: 26px;
+      background: rgba(15, 8, 20, .92);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 28px 90px rgba(0,0,0,.65);
+      overflow:hidden;
+      position:relative;
+    }
+    .modal::before{
+      content:"";
+      position:absolute; inset:-60px;
+      background:
+        radial-gradient(280px 180px at 22% 18%, rgba(255,74,162,.22), transparent 70%),
+        radial-gradient(280px 180px at 80% 22%, rgba(124,255,182,.14), transparent 70%);
+      z-index:0;
+    }
+    .modalHead{
+      position:relative; z-index:1;
+      padding:16px 16px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .modalTitle{
+      margin:0;
+      font-size: 16px;
+      font-weight:950;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+    }
+    .close{
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.88);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight:950;
+      cursor:pointer;
+      box-shadow:none;
+    }
+    .modalBody{
+      position:relative; z-index:1;
+      padding:14px 16px 16px;
+      display:grid;
+      gap:10px;
+    }
+    .big{
+      font-size: clamp(18px, 3.2vw, 24px);
+      font-weight: 980;
+      line-height:1.2;
+      letter-spacing:-0.2px;
+    }
+    .small{
+      color: rgba(255,255,255,.78);
+      line-height:1.35;
+      font-size: 14px;
+    }
+    .modalPets{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      align-items:flex-end;
+      flex-wrap:wrap;
+      padding-top: 4px;
+      opacity:.95;
+    }
+
+    /* accessibility focus */
+    button:focus-visible, a.reset:focus-visible{
+      outline: 3px solid rgba(255,74,162,.35);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Rage theme card">
+      <div class="top">
+        <div class="pill"><span class="dot"></span> RAGE MODE</div>
+        <div class="pill">cute pets • bad b energy • deep breaths</div>
+      </div>
+
+      <!-- SAFER header (non-violent) while keeping the vibe -->
+      <h1>ARE YOU FEELING PISSED OFF? DO YOU WANNA SCREAM INTO THE VOID?</h1>
+      <p class="sub">
+        Soft reminder: We’re keeping this cathartic & non-violent. Channel it. Don’t hurt anyone. 🖤💅
+      </p>
+
+      <div class="grid">
+        <div class="panel">
+          <div class="content">
+            <div class="bubble">
+              😾 <span>“I’m cute but I will set boundaries.”</span>
+              <small>— the cat & dog, probably</small>
+            </div>
+
+            <div class="row" aria-hidden="true">
+              <div class="dog" title="Cute dog">
+                <div class="ear e1"></div>
+                <div class="ear e2"></div>
+                <div class="head"></div>
+                <div class="eye e1"></div>
+                <div class="eye e2"></div>
+                <div class="snout"></div>
+                <div class="nose"></div>
+                <div class="blush b1"></div>
+                <div class="blush b2"></div>
+              </div>
+
+              <div class="cat" title="Cute cat">
+                <div class="ear e1"></div>
+                <div class="ear e2"></div>
+                <div class="head"></div>
+                <div class="eye e1"></div>
+                <div class="eye e2"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+                <div class="whisk w1"></div>
+                <div class="whisk w2"></div>
+                <div class="whisk w3"></div>
+                <div class="whisk w4"></div>
+              </div>
+            </div>
+
+            <p class="hint" style="text-align:center;">
+              Your feelings are valid. Your actions can be classy. ✨
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="content">
+            <div class="bubble">Choose your rage ritual (two YESes only) 💅🔥</div>
+
+            <div class="btnRow">
+              <button class="yesLeft" id="yesLeft" type="button">YES (left)</button>
+              <button class="yesRight" id="yesRight" type="button">YES (right)</button>
+            </div>
+
+            <!-- decoy NO that runs away -->
+            <div class="noZone" id="noZone" aria-label="Runaway button zone">
+              <div class="no" id="noBtn" role="button" aria-disabled="true" tabindex="-1">NO (try me)</div>
+            </div>
+
+            <p class="hint">
+              Try hovering near the NO button. It panics and runs. 😼
+            </p>
+
+            <div class="footer">
+              <span>Made for web + mobile. Tap/hover works.</span>
+              <a class="reset" href="#" id="reset">Reset</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalHead">
+        <p class="modalTitle" id="modalTitle">POP OFF (SAFELY) 🖤</p>
+        <button class="close" id="close" type="button">Close</button>
+      </div>
+      <div class="modalBody">
+        <div class="big" id="modalBig">—</div>
+        <div class="small" id="modalSmall">—</div>
+
+        <div class="modalPets" aria-hidden="true">
+          <div class="dog" style="transform: scale(.92);">
+            <div class="ear e1"></div><div class="ear e2"></div><div class="head"></div>
+            <div class="eye e1"></div><div class="eye e2"></div>
+            <div class="snout"></div><div class="nose"></div>
+            <div class="blush b1"></div><div class="blush b2"></div>
+          </div>
+          <div class="cat" style="transform: scale(.92);">
+            <div class="ear e1"></div><div class="ear e2"></div><div class="head"></div>
+            <div class="eye e1"></div><div class="eye e2"></div>
+            <div class="nose"></div><div class="mouth"></div>
+            <div class="whisk w1"></div><div class="whisk w2"></div><div class="whisk w3"></div><div class="whisk w4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Floating background
+    const floaties = document.getElementById("floaties");
+    const icons = ["🖤","💅","🔥","✨","😾","🐾","💖","💥"];
+    function spawnFloater(){
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = icons[Math.floor(Math.random()*icons.length)];
+      const size = 14 + Math.random()*18;
+      el.style.fontSize = size + "px";
+      el.style.left = (Math.random()*100) + "vw";
+      el.style.animationDuration = (6 + Math.random()*7) + "s";
+      el.style.animationDelay = (Math.random()*1.5) + "s";
+      floaties.appendChild(el);
+      setTimeout(() => el.remove(), 14000);
+    }
+    for(let i=0;i<18;i++) spawnFloater();
+    setInterval(spawnFloater, 520);
+
+    // Modal logic
+    const overlay = document.getElementById("overlay");
+    const closeBtn = document.getElementById("close");
+    const modalBig = document.getElementById("modalBig");
+    const modalSmall = document.getElementById("modalSmall");
+
+    function openModal(bigText, smallText){
+      modalBig.textContent = bigText;
+      modalSmall.textContent = smallText;
+      overlay.classList.add("show");
+      closeBtn.focus();
+      for(let i=0;i<10;i++) setTimeout(spawnFloater, i*60);
+    }
+    function closeModal(){
+      overlay.classList.remove("show");
+    }
+    overlay.addEventListener("click", (e)=>{ if(e.target === overlay) closeModal(); });
+    closeBtn.addEventListener("click", closeModal);
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && overlay.classList.contains("show")) closeModal(); });
+
+    // YES buttons -> popups (kept intense but non-violent)
+    document.getElementById("yesLeft").addEventListener("click", ()=>{
+      openModal(
+        "F*** IT ALL. REMEMBER YOU A BAD B***H.",
+        "Take 3 deep breaths. Drink water. Then do ONE tiny thing that makes you feel powerful."
+      );
+    });
+
+    document.getElementById("yesRight").addEventListener("click", ()=>{
+      openModal(
+        "TURN OFF EVERYTHING AND GO DO YOUR NAILS.",
+        "Channel the rage into a glow-up. Cute, calm, and unstoppable. (Metaphorically lethal.)"
+      );
+    });
+
+    // Runaway "NO" button (not clickable)
+    const noBtn = document.getElementById("noBtn");
+    const noZone = document.getElementById("noZone");
+
+    // block interaction
+    ["click","mousedown","mouseup","pointerdown","pointerup","keydown"].forEach(evt=>{
+      noBtn.addEventListener(evt, (e)=>{
+        e.preventDefault(); e.stopPropagation(); return false;
+      }, {passive:false});
+    });
+
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+
+    function moveNoButton(awayX, awayY){
+      const zone = noZone.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      const bw = btn.width, bh = btn.height;
+
+      const mx = awayX - zone.left;
+      const my = awayY - zone.top;
+
+      const curLeft = parseFloat(noBtn.style.left || "60");
+      const curTop  = parseFloat(noBtn.style.top  || "56");
+
+      const mpx = (mx / zone.width) * 100;
+      const mpy = (my / zone.height) * 100;
+
+      let dx = curLeft - mpx;
+      let dy = curTop - mpy;
+
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5){
+        dx = (Math.random()-0.5)*2;
+        dy = (Math.random()-0.5)*2;
+      }
+
+      const len = Math.sqrt(dx*dx + dy*dy) || 1;
+      dx /= len; dy /= len;
+
+      const step = 18 + Math.random()*10;
+      let newLeft = curLeft + dx*step;
+      let newTop  = curTop  + dy*step;
+
+      const pad = 12;
+      const minLeftPx = pad, minTopPx = pad;
+      const maxLeftPx = zone.width - bw - pad;
+      const maxTopPx  = zone.height - bh - pad;
+
+      let newLeftPx = (newLeft/100) * zone.width;
+      let newTopPx  = (newTop/100)  * zone.height;
+
+      newLeftPx = clamp(newLeftPx, minLeftPx, maxLeftPx);
+      newTopPx  = clamp(newTopPx,  minTopPx,  maxTopPx);
+
+      noBtn.style.left = ((newLeftPx/zone.width)*100).toFixed(2) + "%";
+      noBtn.style.top  = ((newTopPx/zone.height)*100).toFixed(2) + "%";
+    }
+
+    function proximityRun(e){
+      const z = noZone.getBoundingClientRect();
+      const inside = e.clientX>=z.left && e.clientX<=z.right && e.clientY>=z.top && e.clientY<=z.bottom;
+      if(!inside) return;
+
+      const b = noBtn.getBoundingClientRect();
+      const bx = b.left + b.width/2;
+      const by = b.top + b.height/2;
+
+      const dx = e.clientX - bx;
+      const dy = e.clientY - by;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+
+      if(dist < 120) moveNoButton(e.clientX, e.clientY);
+    }
+
+    window.addEventListener("mousemove", proximityRun);
+    window.addEventListener("touchmove", (e)=>{
+      if(!e.touches || !e.touches[0]) return;
+      proximityRun({clientX:e.touches[0].clientX, clientY:e.touches[0].clientY});
+    }, {passive:true});
+
+    function randomizeNo(){
+      noBtn.style.left = (18 + Math.random()*64).toFixed(2) + "%";
+      noBtn.style.top  = (18 + Math.random()*64).toFixed(2) + "%";
+    }
+    window.addEventListener("load", randomizeNo);
+    window.addEventListener("resize", randomizeNo);
+
+    document.getElementById("reset").addEventListener("click", (e)=>{
+      e.preventDefault();
+      closeModal();
+      randomizeNo();
+    });
+  </script>
+</body>
+</html>
